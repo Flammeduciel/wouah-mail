@@ -10,7 +10,6 @@ describe('describePermissions', () => {
       { label: 'Mails : lecture et envoi', granted: true },
       { label: 'Adresse e-mail', granted: true },
       { label: 'Contacts', granted: false },
-      { label: 'Autres contacts', granted: false },
     ]);
   });
 
@@ -22,25 +21,16 @@ describe('describePermissions', () => {
     ).toEqual([
       { label: 'Mails : lecture et envoi', granted: true },
       { label: 'Contacts', granted: true },
-      { label: 'Autres contacts', granted: false },
     ]);
   });
 
   it('marks contact access as granted when present', () => {
-    expect(
-      describePermissions(
-        'https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/contacts.other.readonly',
-      ),
-    ).toEqual([
+    expect(describePermissions('https://www.googleapis.com/auth/contacts.readonly')).toEqual([
       { label: 'Contacts', granted: true },
-      { label: 'Autres contacts', granted: true },
     ]);
   });
 
   it('handles an unknown scope string', () => {
-    expect(describePermissions(null)).toEqual([
-      { label: 'Contacts', granted: false },
-      { label: 'Autres contacts', granted: false },
-    ]);
+    expect(describePermissions(null)).toEqual([{ label: 'Contacts', granted: false }]);
   });
 });
