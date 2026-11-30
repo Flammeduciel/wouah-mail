@@ -21,11 +21,10 @@ La liste doit être **exactement** celle-ci, rien de plus, rien de moins :
 | --- | --- |
 | `https://www.googleapis.com/auth/gmail.modify` | restreinte |
 | `https://www.googleapis.com/auth/contacts.readonly` | sensible |
-| `https://www.googleapis.com/auth/contacts.other.readonly` | sensible |
 | `https://www.googleapis.com/auth/userinfo.email` | non sensible |
 
 - Si `https://mail.google.com/` est encore là : **supprime-la**.
-- Si `contacts.other.readonly` manque : **ajoute-la**.
+- Aucune autre autorisation (en particulier pas `contacts.other.readonly`, que l'app ne demande plus).
 - C'est exactement ce que l'application demande (fichier `src/app/login.tsx`). Google l'appelle « Scope Matching ».
 
 ### 1.2 Branding (Image de marque)
@@ -77,13 +76,12 @@ N'utilise **pas** ton compte personnel (YouTube avait retiré la première vidé
 4. Sur l'écran de consentement, **déroule chaque autorisation** (touche chaque ligne, ou « Show all services » si ce lien apparaît). On doit pouvoir lire :
    - celle de Gmail (gmail.modify),
    - Contacts,
-   - Other contacts,
    - l'adresse e-mail.
 5. Reste 5 secondes dessus, puis touche « Continue » / « Allow ».
 
 - **Sous-titres :**
   - `OAuth consent screen, in English, with every requested scope expanded.`
-  - `Requested scopes: gmail.modify, contacts.readonly, contacts.other.readonly, userinfo.email. No other scope is requested.`
+  - `Requested scopes: gmail.modify, contacts.readonly, userinfo.email. No other scope is requested.`
 
 ### Scène 2. Lire la boîte (gmail.modify, lecture) (40 s)
 1. La liste des conversations s'affiche. Ouvre « Project meeting on Friday », puis touche la pièce jointe PDF.
@@ -169,14 +167,6 @@ N'utilise **pas** ton compte personnel (YouTube avait retiré la première vidé
   - `contacts.readonly: saved Google Contacts are suggested while typing a recipient, and shown on the contact card.`
   - `Result in Google Contacts: the same saved contact. Read only: the app never edits contacts.`
 
-### Scène 11. Autres contacts (contacts.other.readonly) (45 s)
-1. « Écrire », puis dans « À », tape « Sam » : la suggestion de Sam Lee apparaît.
-2. Ouvre Google Contacts > **Autres contacts** : Sam Lee y est, mais pas dans les contacts enregistrés.
-
-- **Sous-titres :**
-  - `contacts.other.readonly: people you emailed but never saved ("Other contacts") are suggested too, like in Gmail.`
-  - `Result in Google Contacts: Sam Lee is only in "Other contacts". contacts.readonly does not include them.`
-
 ### Scène 12. Adresse du compte et déconnexion (30 s)
 1. Réglages : l'adresse du compte est affichée (userinfo.email).
 2. Touche « Se déconnecter ».
@@ -194,7 +184,7 @@ N'utilise **pas** ton compte personnel (YouTube avait retiré la première vidé
 ## 4. Publier la vidéo
 
 - YouTube, visibilité **Non répertoriée** (pas Privée : Google doit pouvoir la voir).
-- Titre : `Wouah Mail - OAuth scopes demo (gmail.modify, contacts.readonly, contacts.other.readonly)`
+- Titre : `Wouah Mail - OAuth scopes demo (gmail.modify, contacts.readonly)`
 - Description : la liste des scènes, avec le temps de chaque scène (par exemple `0:10 Consent screen`, `1:10 Read`, etc.).
 - Envoie-moi d'abord la vidéo brute : j'ajoute les sous-titres et je floute ce qui doit l'être avant que tu la mettes en ligne.
 
@@ -223,13 +213,7 @@ Used to read the user's saved Google Contacts (name, email addresses, photo, pho
 1) suggest recipients while the user types in the To / Cc fields of the compose screen;
 2) show the person's real name and photo in the conversation list and in the conversation header;
 3) show the contact card (name, emails, phone) when the user taps a sender.
-Read only: the app never creates, edits or deletes contacts. There is no narrower scope for saved contacts: contacts.other.readonly only covers "Other contacts" and directory.readonly only covers Google Workspace directories. Contact data stays on the device.
-```
-
-### 5.3 contacts.other.readonly
-
-```
-Used to read the user's "Other contacts" (people the user has emailed but never saved) so the compose screen can suggest their addresses while the user types, like Gmail's own autocomplete, and so conversations show their names instead of raw email addresses. contacts.readonly does not include Other contacts and no narrower scope exists. Read only; contact data stays on the device.
+Read only: the app never creates, edits or deletes contacts. There is no narrower scope for saved contacts (directory.readonly only covers Google Workspace directories, and the app does not request contacts.other.readonly). Contact data stays on the device.
 ```
 
 ### 5.4 userinfo.email (non sensible, si un champ est demandé)
@@ -253,7 +237,6 @@ Thank you for the review. We have addressed every item:
 - https://mail.google.com/ has been removed from the app and from the Cloud Console. The app now requests exactly these scopes, which match the Data Access configuration:
   - https://www.googleapis.com/auth/gmail.modify
   - https://www.googleapis.com/auth/contacts.readonly
-  - https://www.googleapis.com/auth/contacts.other.readonly
   - https://www.googleapis.com/auth/userinfo.email
 - The app never deletes mail permanently, so the full Gmail scope is not needed.
 

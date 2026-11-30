@@ -48,7 +48,7 @@ flammewassangou@gmail.com.
    - Logo : `assets/icon-512.png` (carré, 120 px minimum).
 
 La politique de confidentialité liste les autorisations réellement demandées par
-l'app (`src/app/login.tsx`) : `https://mail.google.com/`, `userinfo.email`,
-`contacts.readonly`, `contacts.other.readonly`, et contient la mention
+l'app (`src/app/login.tsx`) : `gmail.modify`, `userinfo.email`,
+`contacts.readonly`, et contient la mention
 d'utilisation limitée (« Limited Use ») exigée par Google. Si une autorisation
 change dans l'app, mettre à jour le tableau de la section 4.
